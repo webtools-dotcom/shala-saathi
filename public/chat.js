@@ -2,7 +2,7 @@ import { esc } from './app.js';
 
 const App = window.App;
 const SPEECH_LANG = { mr: 'mr-IN', hi: 'hi-IN', en: 'en-IN' };
-const QUICK = ['माझ्या मुलाचे नाव आरव आहे', 'Income 72,000', 'Which documents do I need?', 'Is a gas bill OK as address proof?'];
+const quick = () => ['chat.q1', 'chat.q2', 'chat.q3', 'chat.q4'].map(k => App.t(k));
 const MIC = '<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/>';
 const SEND = '<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>';
 const SPEAKER = '<path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>';
@@ -54,9 +54,9 @@ export function init(root) {
       <form class="chat-bar" id="chat-form">
         <input class="input" id="chat-input" autocomplete="off">
         <button type="button" class="icon-btn" id="chat-mic">${svg(MIC)}</button>
-        <button type="submit" class="btn" id="chat-send" aria-label="Send">${svg(SEND)}</button>
+        <button type="submit" class="btn" id="chat-send" aria-label="${esc(App.t('chat.send'))}">${svg(SEND)}</button>
       </form>
-      <div class="quick" id="chat-quick">${QUICK.map(q => `<button type="button" class="chip">${esc(q)}</button>`).join('')}</div>
+      <div class="quick" id="chat-quick"></div>
     </div>`;
   const $ = s => root.querySelector(s);
   const log = $('#chat-log'), input = $('#chat-input');
@@ -67,6 +67,7 @@ export function init(root) {
     $('#chat-mic').setAttribute('aria-label', App.t('chat.mic'));
     $('#chat-speaker').setAttribute('aria-label', App.t('chat.speaker'));
     $('#chat-speaker').title = App.t('chat.speaker');
+    $('#chat-quick').innerHTML = quick().map(q => `<button type="button" class="chip">${esc(q)}</button>`).join('');
   }
 
   function paint() {
@@ -76,7 +77,7 @@ export function init(root) {
           ${m.toolCalls?.length ? `<div class="chips">${m.toolCalls.map((c, j) => `<button class="chip" data-tc="${i}-${j}" aria-expanded="false"><span class="fn">fn</span> ${esc(c.name)} <span class="ok-text">✓</span></button>`).join('')}</div><div data-tc-box="${i}"></div>` : ''}
           <div class="txt">${esc(m.text)}</div></div>`).join('')
       + (busy ? `<div class="msg-ai"><div class="who">${esc(App.t('chat.saathi'))}</div><div class="dots" aria-label="${esc(App.t('chat.thinking'))}"><span></span><span></span><span></span></div></div>` : '')
-      + (messages.length === 1 && !busy ? `<div class="chat-empty"><div class="small muted">${esc(App.t('chat.emptyHint'))}</div><div class="sugs">${QUICK.map(q => `<button type="button" class="sug" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div></div>` : '');
+      + (messages.length === 1 && !busy ? `<div class="chat-empty"><div class="small muted">${esc(App.t('chat.emptyHint'))}</div><div class="sugs">${quick().map(q => `<button type="button" class="sug" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div></div>` : '');
     log.scrollTop = log.scrollHeight;
     root.querySelector("#chat-quick").hidden = messages.length === 1;
   }

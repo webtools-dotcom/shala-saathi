@@ -67,10 +67,11 @@ routes/documents.js  document check + cross-check (Gemini vision, JSON schema)
 routes/eligibility.js, routes/schools.js
 lib/eligibility.js   eligibility rules (code decides)
 lib/distance.js      haversine + 1 km / 3 km zones
+lib/documentRules.js hard document rejections + Aadhaar masking (code overrules AI)
 rules.json           official Maharashtra RTE 2026 rules
 schools.csv          RTE schools around Hadapsar, Pune
 public/              mobile-first UI, i18n (mr / hi / en)
-test.js              node assert tests
+test.js              node assert tests (eligibility, distance, document rules)
 ```
 
 ## Run locally

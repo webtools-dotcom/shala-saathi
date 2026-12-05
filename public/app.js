@@ -208,9 +208,11 @@ function paintResult(box) {
 let rulesCache;
 async function renderSummary(el) {
   const t = App.t, e = App.eligibility, s = App.schools;
+  let ready = 0;
   const verdictRow = (state, title, line) => {
     const cls = { ok: 'ok', warn: 'warn', err: 'err', none: '' }[state];
     const ic = { ok: 'check', warn: 'alert', err: 'x', none: 'info' }[state];
+    if (state === 'ok') ready++;
     return `<div><span class="${cls}-text">${icon(ic)}</span><div class="grow"><b>${esc(title)}</b><div class="small muted">${esc(line)}</div></div></div>`;
   };
   const rows = [verdictRow(e ? (e.eligible ? 'ok' : 'err') : 'none', t('summary.eligibility'), e ? t(e.eligible ? 'elig.eligible' : 'elig.notEligible') : t('summary.notDone'))];
@@ -223,7 +225,6 @@ async function renderSummary(el) {
   const c = s?.counts || {};
   const near = s?.schools?.filter(x => x.zone !== 'far').length;
   rows.push(verdictRow(s ? (near ? 'ok' : 'warn') : 'none', t('summary.schools'), s ? t('summary.schoolsLine', { a: c['1km'] ?? 0, b: c['3km'] ?? 0 }) : t('summary.notDone')));
-  const ready = rows.filter(r => r.includes('ok-text')).length;
   el.innerHTML = `
     <h1>${esc(t('summary.title'))}</h1>
     <p class="muted">${esc(t('summary.sub'))}</p>
@@ -244,21 +245,13 @@ async function renderSummary(el) {
   if (tips) tips.innerHTML = (rulesCache?.application_tips || []).map(x => `<li>${esc(x)}</li>`).join('');
 }
 
-/* ---------- feature modules (teammates) ---------- */
-async function loadModule(name, screen) {
-  const el = $('#screen-' + screen);
-  try {
-    const mod = await import(`./${name}.js`);
-    App.modules[name] = mod;
-    await mod.init(el);
-  } catch (e) {
-    console.warn(`${name}.js not available:`, e.message);
-    const paint = () => { el.innerHTML = `<div class="coming-soon"><h2>${esc(App.t('common.comingSoon'))}</h2><p>${esc(App.t('common.comingSoonText'))}</p></div>`; };
-    paint();
-    window.addEventListener('app:lang', paint);
-  }
+/* ---------- screen modules ---------- */
+async function loadModule(name) {
+  const mod = await import(`./${name}.js`);
+  App.modules[name] = mod;
+  await mod.init($('#screen-' + name));
 }
 
 setLang(App.lang);
 show(SCREENS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home');
-[['chat', 'chat'], ['documents', 'documents'], ['map', 'map']].forEach(([n, s]) => loadModule(n, s));
+['chat', 'documents', 'map'].forEach(name => loadModule(name).catch(e => console.error(`${name}.js failed to load`, e)));

@@ -181,19 +181,19 @@ async function runCrossCheck() {
 
 function renderExtracted(ext = {}) {
   const fields = [
-    ['Name', ext.holder_name],
-    ['DOB', ext.date_of_birth],
-    ['Address', ext.address],
-    ['Office', ext.issuing_office],
-    ['State', ext.issuing_state],
-    ['Income', ext.annual_income_inr != null ? `₹${ext.annual_income_inr}` : null],
+    ['docs.f.name', ext.holder_name],
+    ['docs.f.dob', ext.date_of_birth],
+    ['docs.f.address', ext.address],
+    ['docs.f.office', ext.issuing_office],
+    ['docs.f.state', ext.issuing_state],
+    ['docs.f.income', ext.annual_income_inr != null ? `₹${ext.annual_income_inr.toLocaleString('en-IN')}` : null],
   ].filter(([, v]) => v !== null && v !== undefined && v !== '');
   if (!fields.length) return '';
   return `
     <details class="doc-details">
       <summary class="small muted">${esc(App.t('docs.extracted'))}</summary>
       <div class="doc-ext-grid mono small">
-        ${fields.map(([k, v]) => `<div class="muted">${esc(k)}</div><div>${esc(v)}</div>`).join('')}
+        ${fields.map(([k, v]) => `<div class="muted">${esc(App.t(k))}</div><div>${esc(v)}</div>`).join('')}
       </div>
     </details>`;
 }
@@ -312,7 +312,7 @@ function renderCrossCheck() {
           ${data.summary ? `<p style="margin:0">${esc(data.summary)}</p>` : ''}
           <div class="doc-table-wrap">
             <table class="doc-table small">
-              <thead><tr><th>Field</th><th>Values</th><th>Advice</th></tr></thead>
+              <thead><tr><th>${esc(t('docs.t.field'))}</th><th>${esc(t('docs.t.values'))}</th><th>${esc(t('docs.t.advice'))}</th></tr></thead>
               <tbody>
                 ${data.mismatches.map(m => {
                   const vals = m.values || [];

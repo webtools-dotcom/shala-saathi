@@ -3,6 +3,7 @@ import { Type } from '@google/genai';
 import { ai, MODEL } from '../lib/gemini.js';
 import { rules } from '../lib/rules.js';
 import { checkEligibility, CATEGORIES, CASTES } from '../lib/eligibility.js';
+import { findSchools } from './schools.js';
 
 const LANG = { mr: 'Marathi', hi: 'Hindi', en: 'English' };
 const ERR = {
@@ -10,11 +11,6 @@ const ERR = {
   hi: 'माफ़ कीजिए, अभी जवाब नहीं दे पाए. कृपया फिर से कोशिश करें.',
   en: 'Sorry, I could not answer right now. Please try again.',
 };
-
-// P2's module; loaded lazily so chat works before/without it.
-async function loadFindSchools() {
-  try { return (await import('./schools.js')).findSchools; } catch { return undefined; }
-}
 
 const S = (description, extra = {}) => ({ type: Type.STRING, description, ...extra });
 const N = description => ({ type: Type.NUMBER, description });
@@ -61,15 +57,13 @@ async function runTool(name, args, ctx) {
     case 'find_schools': {
       const home = Number.isFinite(args.lat) && Number.isFinite(args.lng) ? { lat: args.lat, lng: args.lng } : ctx.family.home;
       if (!home) return { result: { needs_home: true, message: 'No home pin yet. The map is opening so the parent can set it.' }, action: { type: 'open_map' } };
-      const findSchools = await loadFindSchools();
-      if (!findSchools) return { result: { error: 'School search is not available yet.' } };
-      const r = await findSchools(home.lat, home.lng);
+      const r = findSchools(home.lat, home.lng);
       ctx.family.home = home;
       return { result: { counts: r.counts, nearest: r.schools.slice(0, rules.distance.max_schools_selectable).map(({ name, distanceKm, zone }) => ({ name, distanceKm, zone })) }, action: { type: 'open_map', home } };
     }
     case 'list_required_documents': return { result: requiredDocs(args.category) };
     case 'get_rule': return { result: getRule(args.topic) };
-    case 'request_document_photo': return { result: { ok: true, message: 'Camera opened for this document in the app.' }, action: { type: 'open_document', docId: args.doc_id } };
+    case 'request_document_photo': return { result: { ok: true, message: 'The app now shows this document card. Ask the parent to tap "Take photo" on it.' }, action: { type: 'open_document', docId: args.doc_id } };
     case 'update_family':
       Object.assign(ctx.family, Object.fromEntries(Object.entries(args).filter(([, v]) => v !== undefined && v !== '')));
       return { result: ctx.family };
@@ -79,7 +73,8 @@ async function runTool(name, args, ctx) {
 
 const systemPrompt = (lang, family) => `You are Shala Saathi, a warm, patient helper for the Maharashtra RTE 25% free-seat admission. Speak ONLY in ${LANG[lang]} in short, simple sentences a parent with little schooling understands. Plain text only, no markdown or asterisks. Ask one question at a time. Collect: parent name, child name, child's date of birth, entry class (Nursery or Class 1), category (explain the options simply: weaker_section = income below 1 lakh any caste; caste categories ${CASTES.join(', ')} have no income limit; also disability, HIV, orphan, COVID-affected), annual family income, home address. When the parent tells you a detail, call update_family. Never decide eligibility, distance or document rules yourself: ALWAYS call a tool and explain its result. Never invent rules. If unsure, say to confirm at the RTE help centre. Never ask for full Aadhaar numbers. Today is ${new Date().toISOString().slice(0, 10)}. Current known family details: ${JSON.stringify(family)}.`;
 
-const summarize = r => { const s = JSON.stringify(r); return s.length > 600 ? s.slice(0, 600) + '…' : r; };
+// Tool results shown in the UI chips: keep them small.
+const summarize = r => { const s = JSON.stringify(r); return s.length > 600 ? { preview: s.slice(0, 600) + '…' } : r; };
 
 const router = Router();
 router.post('/chat', async (req, res) => {

@@ -376,7 +376,7 @@ function zoneMeta(zone) {
     return {
       cls: "badge ok map-badge-inline",
       icon: "check",
-      label: tr("map_zone_1km", "Priority (1 km)"),
+      label: tr("map.zone1", "Priority (1 km)"),
       color: () => getCssVar("--ok", "#0f7b3e"),
     };
   }
@@ -384,14 +384,14 @@ function zoneMeta(zone) {
     return {
       cls: "badge warn map-badge-inline",
       icon: "alert",
-      label: tr("map_zone_3km", "1-3 km"),
+      label: tr("map.zone3", "1-3 km"),
       color: () => getCssVar("--warn", "#a35200"),
     };
   }
   return {
     cls: "badge map-badge-neutral map-badge-inline",
     icon: "info",
-    label: tr("map_zone_far", "Beyond 3 km: transport at your cost"),
+    label: tr("map.zoneFar", "Beyond 3 km: transport at your cost"),
     color: () => getCssVar("--text-faint", "#8f8f8f"),
   };
 }
@@ -600,11 +600,11 @@ function renderSummaryAndList() {
     const errCard = document.createElement("div");
     errCard.className = "card map-error-box";
     const msg = document.createElement("span");
-    msg.textContent = tr("error_network", "Network is slow, please try again");
+    msg.textContent = tr("error.network", "Network is slow, please try again");
     const retryBtn = document.createElement("button");
     retryBtn.type = "button";
     retryBtn.className = "btn btn-secondary";
-    retryBtn.textContent = tr("try_again", "Try again");
+    retryBtn.textContent = tr("common.tryAgain", "Try again");
     retryBtn.addEventListener("click", () => {
       const { lat, lng } = state.errorHome;
       setHome(lat, lng);
@@ -620,7 +620,7 @@ function renderSummaryAndList() {
     empty.className = "card";
     empty.style.color = "var(--text-muted)";
     empty.textContent = tr(
-      "map_empty",
+      "map.empty",
       "Set your home pin on the map or use your location to see nearby schools."
     );
     listWrapEl.appendChild(empty);
@@ -629,9 +629,9 @@ function renderSummaryAndList() {
 
   const counts = data.counts || { "1km": 0, "3km": 0, far: 0 };
   const statItems = [
-    { label: tr("map_stat_1km", "Within 1 km"), val: counts["1km"] ?? 0 },
-    { label: tr("map_stat_3km", "1-3 km"), val: counts["3km"] ?? 0 },
-    { label: tr("map_stat_far", "Beyond 3 km"), val: counts.far ?? 0 },
+    { label: tr("map.within1", "Within 1 km"), val: counts["1km"] ?? 0 },
+    { label: tr("map.within3", "1-3 km"), val: counts["3km"] ?? 0 },
+    { label: tr("map.beyond3", "Beyond 3 km"), val: counts.far ?? 0 },
   ];
 
   for (const item of statItems) {
@@ -658,8 +658,8 @@ function renderSummaryAndList() {
   const listTitle = document.createElement("h2");
   listTitle.className = "map-section-title";
   listTitle.textContent = state.showAll
-    ? tr("map_all_schools", "All schools ({n})", { n: schools.length })
-    : tr("map_suggested_picks", "Suggested picks ({n})", {
+    ? tr("map.allSchools", "All schools ({n})", { n: schools.length })
+    : tr("map.suggestedN", "Suggested picks ({n})", {
         n: Math.min(maxSelectable, schools.length),
       });
   headerRow.appendChild(listTitle);
@@ -669,8 +669,8 @@ function renderSummaryAndList() {
     toggleBtn.type = "button";
     toggleBtn.className = "btn btn-ghost";
     toggleBtn.textContent = state.showAll
-      ? tr("map_show_top", "Show top {n}", { n: maxSelectable })
-      : tr("map_show_all", "Show all ({n})", { n: schools.length });
+      ? tr("map.showTop", "Show top {n}", { n: maxSelectable })
+      : tr("map.showAll", "Show all ({n})", { n: schools.length });
     toggleBtn.addEventListener("click", () => {
       state.showAll = !state.showAll;
       renderSummaryAndList();
@@ -737,20 +737,20 @@ function renderSummaryAndList() {
   const note = document.createElement("div");
   note.className = "map-rules-note";
   const noteTitle = document.createElement("div");
-  noteTitle.textContent = tr("map_rules_heading", "How distance works on the portal:");
+  noteTitle.textContent = tr("map.rulesHeading", "How distance works on the portal:");
   const ul = document.createElement("ul");
   const bullets = [
-    tr("map_rule_1", "Schools within 1 km get first priority."),
+    tr("map.rule1", "Schools within 1 km get first priority."),
     tr(
-      "map_rule_2",
+      "map.rule2",
       "Schools at 1-3 km or beyond are considered only if seats remain."
     ),
     tr(
-      "map_rule_3",
+      "map.rule3",
       "Beyond 3 km, parents pay for school transport themselves."
     ),
     tr(
-      "map_rule_4",
+      "map.rule4",
       "Road distance can be longer than this straight-line distance."
     ),
   ];
@@ -806,26 +806,26 @@ function updateStaticLabels() {
     if (el) el.textContent = val;
   };
 
-  setText("#map-title", tr("map_title", "Schools near you"));
+  setText("#map-title", tr("map.title", "Schools near you"));
   setText(
     "#map-subtitle",
     tr(
-      "map_subtitle",
+      "map.sub",
       "Distance is measured in a straight line from your home pin, exactly like the government portal."
     )
   );
-  setText("#map-warn-badge-text", tr("map_warn_badge", "Portal limit"));
+  setText("#map-warn-badge-text", tr("map.warnBadge", "Portal limit"));
   setText(
     "#map-warn-body",
     tr(
-      "map_warn_body",
+      "map.pinWarning",
       "On the portal you can place your home pin only {n} times, and it is locked after you confirm. Place it exactly on your house.",
       { n: maxTries }
     )
   );
-  setText("#map-btn-locate-text", tr("map_use_location", "Use my location"));
-  setText("#map-btn-demo-text", tr("map_use_demo", "Use demo home"));
-  setText("#map-tap-hint", tr("map_tap_hint", "or tap the map to set your home"));
+  setText("#map-btn-locate-text", tr("map.useLocation", "Use my location"));
+  setText("#map-btn-demo-text", tr("map.useDemo", "Use demo home"));
+  setText("#map-tap-hint", tr("map.tapHint", "or tap the map to set your home"));
 }
 
 async function fetchRules() {
@@ -872,7 +872,7 @@ function buildLayout(root) {
   mapBox.id = "map-canvas";
   mapBox.className = "map-canvas";
   mapBox.setAttribute("role", "region");
-  mapBox.setAttribute("aria-label", tr("map_title", "Schools near you"));
+  mapBox.setAttribute("aria-label", tr("map.title", "Schools near you"));
 
   const controls = document.createElement("div");
   controls.className = "map-controls";
@@ -917,7 +917,7 @@ function buildLayout(root) {
   locateBtn.addEventListener("click", () => {
     if (!navigator.geolocation) {
       window.App?.toast?.(
-        tr("map_geo_unsupported", "Location is not supported on this browser."),
+        tr("map.geoUnsupported", "Location is not supported on this browser."),
         "error"
       );
       return;
@@ -932,7 +932,7 @@ function buildLayout(root) {
         locateBtn.disabled = false;
         window.App?.toast?.(
           tr(
-            "map_geo_denied",
+            "map.locationDenied",
             "Could not get your location. Allow location access or tap the map."
           ),
           "error"
@@ -1027,7 +1027,7 @@ export async function init(root) {
     }
   } catch {
     window.App?.toast?.(
-      tr("error_network", "Network is slow, please try again"),
+      tr("error.network", "Network is slow, please try again"),
       "error"
     );
   }
