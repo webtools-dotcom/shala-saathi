@@ -34,3 +34,14 @@ Redeploy after `git pull`: run the same `gcloud run deploy` command.
 Before pushing to the public repo: `git status` must not show `.env` or any demo document photos.
 
 Disclaimer: this is a helper. The final authority is the official RTE portal student.maharashtra.gov.in.
+
+## For P2 / P3 (read with PROMPT 0 + your prompt)
+
+- Replace your placeholder: `routes/schools.js` (P2) / `routes/documents.js` (P3). They currently export an empty Router.
+- Create `public/map.js` (P2) / `public/documents.js` (P3) with `export function init(root)`. Until then the screen shows "Coming soon".
+- P2: `routes/schools.js` must also export `findSchools(lat, lng)` returning `{ home, schools, counts }`. The chat agent calls it. Optionally export `showHome(lat, lng)` from `public/map.js`.
+- P3: optionally export `openDocument(docId)` from `public/documents.js`. The chat agent calls it to open the camera for one document.
+- Helpers: `import { esc, icon } from './app.js'`. `App.t(key, { n: 3 })` fills `{n}` placeholders. Strings `docs.*`, `map.*`, `badge.*` already exist in `public/i18n.js`. Add new keys there in all 3 languages.
+- The summary screen reads `App.docs[docId].verdict` (`ok|fix|reject`) and `.next_step`, and `App.schools.counts` / `App.schools.schools[].zone`.
+- Events on `window`: `app:screen`, `app:lang`, `app:reset`.
+- `npm test` runs the distance tests automatically once `lib/distance.js` exists.
