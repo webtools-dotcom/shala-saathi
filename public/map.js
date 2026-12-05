@@ -2,7 +2,7 @@ const LEAFLET_CSS = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
 const LEAFLET_JS = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
 const DEFAULT_CENTER = [18.4975, 73.9350];
 const DEFAULT_DEMO_HOME = { lat: 18.4975, lng: 73.9350 };
-const TILE_ATTR = "&copy; OpenStreetMap contributors &copy; CARTO";
+const TILE_ATTR = "&copy; OpenStreetMap contributors";
 
 let leafletPromise = null;
 let rulesData = {
@@ -57,9 +57,9 @@ function getCssVar(name, fallback) {
   return val || fallback;
 }
 
-function getTileUrl(theme) {
-  const variant = theme === "dark" ? "dark_all" : "light_all";
-  return `https://{s}.basemaps.cartocdn.com/${variant}/{z}/{x}/{y}{r}.png`;
+// CARTO basemaps now need an API key; OSM tiles are keyless. Dark mode = CSS filter (.map-dark).
+function getTileUrl() {
+  return "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
 }
 
 function injectStyles() {
@@ -449,10 +449,7 @@ function applyThemeToMap() {
   const L = window.L;
   if (!state.map || !L) return;
 
-  const theme = getTheme();
-  if (state.tileLayer) {
-    state.tileLayer.setUrl(getTileUrl(theme));
-  }
+  state.map.getContainer().classList.toggle("map-dark", getTheme() === "dark");
 
   const okColor = getCssVar("--ok", "#0f7b3e");
   const warnColor = getCssVar("--warn", "#a35200");
@@ -521,6 +518,7 @@ function drawHomeAndCircles(lat, lng) {
     zIndexOffset: 500,
   }).addTo(state.map);
 
+  state.map.invalidateSize();
   state.map.fitBounds(state.circle3km.getBounds(), { padding: [16, 16] });
 }
 
@@ -979,6 +977,7 @@ export async function init(root) {
       attribution: TILE_ATTR,
       maxZoom: 19,
     }).addTo(state.map);
+    applyThemeToMap();
 
     state.map.on("click", (e) => {
       setHome(e.latlng.lat, e.latlng.lng);
@@ -1001,7 +1000,11 @@ export async function init(root) {
         if (e.detail !== "map") return;
         updateStaticLabels();
         if (state.map) {
-          setTimeout(() => state.map.invalidateSize(), 50);
+          // Map may have been sized while hidden (0px): resize, then re-fit the 3 km circle.
+          setTimeout(() => {
+            state.map.invalidateSize();
+            if (state.circle3km) state.map.fitBounds(state.circle3km.getBounds(), { padding: [16, 16] });
+          }, 50);
         }
         const famHome = window.App?.family?.home;
         if (

@@ -144,3 +144,6 @@ th { font-weight: 500; color: var(--text-muted); font-size: 13px; }
   body { background: #fff; color: #000; }
   .card, .list { border-color: #ccc; }
 }
+
+/* Keyless OSM tiles, darkened for dark theme */
+.map-dark .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(.9) contrast(.9); }

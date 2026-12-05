@@ -128,7 +128,7 @@ function renderHome(el) {
           ${icon(ic)}<h3>${esc(t(`home.${k}.title`))}</h3><p>${esc(t(`home.${k}.text`))}</p>
         </div>`).join('')}
     </div>
-    <p class="small muted" style="margin-top:24px"><span class="mono">2,89,286</span> · ${esc(t('home.stats'))}</p>
+    <p class="small muted" style="margin-top:24px">${esc(t('home.stats'))}</p>
     <p class="small faint">${esc(t('home.principle'))}</p>`;
   $('#demo-btn', el).onclick = () => {
     App.family = structuredClone(DEMO_FAMILY);
