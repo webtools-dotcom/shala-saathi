@@ -73,9 +73,6 @@ async function runTool(name, args, ctx) {
 
 const systemPrompt = (lang, family) => `You are Shala Saathi, a warm, patient helper for the Maharashtra RTE 25% free-seat admission. Speak ONLY in ${LANG[lang]} in short, simple sentences a parent with little schooling understands. Plain text only, no markdown or asterisks. Ask one question at a time. Collect: parent name, child name, child's date of birth, entry class (Nursery or Class 1), category (explain the options simply: weaker_section = income below 1 lakh any caste; caste categories ${CASTES.join(', ')} have no income limit; also disability, HIV, orphan, COVID-affected), annual family income, home address. When the parent tells you a detail, call update_family. Never decide eligibility, distance or document rules yourself: ALWAYS call a tool and explain its result. Never invent rules. If unsure, say to confirm at the RTE help centre. Never ask for full Aadhaar numbers. Today is ${new Date().toISOString().slice(0, 10)}. Current known family details: ${JSON.stringify(family)}.`;
 
-// Tool results shown in the UI chips: keep them small.
-const summarize = r => { const s = JSON.stringify(r); return s.length > 600 ? { preview: s.slice(0, 600) + '…' } : r; };
-
 const router = Router();
 router.post('/chat', async (req, res) => {
   const { messages = [], family = {}, lang = 'en' } = req.body || {};
@@ -102,7 +99,7 @@ router.post('/chat', async (req, res) => {
         try { out = await runTool(c.name, c.args || {}, ctx); }
         catch (e) { console.error('tool', c.name, e); out = { result: { error: 'Tool failed' } }; }
         if (out.action) action = out.action;
-        toolCalls.push({ name: c.name, args: c.args || {}, result: summarize(out.result) });
+        toolCalls.push({ name: c.name, args: c.args || {}, result: out.result });
         parts.push({ functionResponse: { id: c.id, name: c.name, response: { result: out.result } } });
       }
       contents.push({ role: 'user', parts });
