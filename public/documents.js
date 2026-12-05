@@ -214,7 +214,7 @@ function renderDocCard(docId) {
   const explainStyle = App.lang === 'en' ? 'font-size:17px;line-height:1.5' : 'font-size:17px;line-height:1.7';
 
   return `
-    <article class="card stack" id="doc-card-${esc(docId)}">
+    <article class="card stack${res?.verdict ? ` verdict-${esc(res.verdict)}` : ''}" id="doc-card-${esc(docId)}">
       <div class="doc-head">
         <div class="grow">
           <h3 style="margin:0">${esc(title)}</h3>

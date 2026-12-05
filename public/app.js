@@ -114,7 +114,8 @@ function renderOwn(screen) {
 function renderHome(el) {
   const t = App.t;
   el.innerHTML = `
-    <div class="hero stack">
+    <div class="hero">
+      <span class="pill"><span class="pill-dot"></span>Built with Gemini · Cloud Run</span>
       <h1>${esc(t('home.title'))}</h1>
       <p>${esc(t('home.sub'))}</p>
       <div class="row">
@@ -122,14 +123,20 @@ function renderHome(el) {
         <button class="btn-secondary" id="demo-btn">${esc(t('demo.try'))}</button>
       </div>
     </div>
-    <div class="grid features" style="margin-top:32px">
-      ${[['chat', 'f1', 'chat'], ['file', 'f2', 'documents'], ['pin', 'f3', 'map']].map(([ic, k, go]) => `
+    <div class="stats">
+      ${[['2,89,286', 'home.stat.applied'], ['1,05,811', 'home.stat.selected'], ['96,893', 'home.stat.admitted']].map(([n, k]) => `
+        <div class="stat"><div class="num">${n}</div><div class="small muted">${esc(t(k))}</div></div>`).join('')}
+    </div>
+    <p class="small faint" style="margin-top:8px">${esc(t('home.stat.source'))}</p>
+    <h2 class="section-title">${esc(t('home.how'))}</h2>
+    <div class="grid features">
+      ${[['chat', 'f1', 'chat'], ['file', 'f2', 'documents'], ['pin', 'f3', 'map']].map(([ic, k, go], i) => `
         <div class="card clickable" data-goto="${go}" role="button" tabindex="0">
-          ${icon(ic)}<h3>${esc(t(`home.${k}.title`))}</h3><p>${esc(t(`home.${k}.text`))}</p>
+          <div class="row" style="justify-content:space-between;margin-bottom:12px"><span class="icon-chip">${icon(ic)}</span><span class="step-num mono">0${i + 1}</span></div>
+          <h3>${esc(t(`home.${k}.title`))}</h3><p>${esc(t(`home.${k}.text`))}</p>
         </div>`).join('')}
     </div>
-    <p class="small muted" style="margin-top:24px">${esc(t('home.stats'))}</p>
-    <p class="small faint">${esc(t('home.principle'))}</p>`;
+    <div class="callout"><span class="icon-chip">${icon('check')}</span><div><b>${esc(t('home.principle'))}</b><div class="small muted">${esc(t('home.principleText'))}</div></div></div>`;
   $('#demo-btn', el).onclick = () => {
     App.family = structuredClone(DEMO_FAMILY);
     App.eligibility = null;

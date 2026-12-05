@@ -1,5 +1,6 @@
 export const strings = {
   en: {
+    'home.stat.applied': 'families applied', 'home.stat.selected': 'children selected', 'home.stat.admitted': 'children admitted', 'home.stat.source': 'Maharashtra RTE 25%, 2026-27. Source: official portal student.maharashtra.gov.in.', 'home.how': 'How it works', 'home.principleText': 'Eligibility and distance are checked by tested code. Gemini only reads documents and explains in your language.', 'chat.emptyHint': 'Ask in Marathi, Hindi or English, or tap a suggestion.',
     'app.tagline': 'RTE 25% helper',
     'footer': 'This is a helper. The final authority is the official RTE portal student.maharashtra.gov.in.',
     'nav.talk': 'Talk', 'nav.eligibility': 'Eligibility', 'nav.documents': 'Documents', 'nav.schools': 'Schools', 'nav.summary': 'Summary',
@@ -54,6 +55,7 @@ export const strings = {
     'summary.tips': 'Before you apply', 'summary.print': 'Print', 'summary.restart': 'Start again',
   },
   mr: {
+    'home.stat.applied': 'कुटुंबांनी अर्ज केला', 'home.stat.selected': 'मुलांची निवड झाली', 'home.stat.admitted': 'मुलांना प्रवेश मिळाला', 'home.stat.source': 'महाराष्ट्र RTE २५%, २०२६-२७. स्रोत: अधिकृत पोर्टल student.maharashtra.gov.in.', 'home.how': 'हे कसे काम करते', 'home.principleText': 'पात्रता आणि अंतर तपासलेला कोड ठरवतो. Gemini फक्त कागदपत्रे वाचते आणि तुमच्या भाषेत समजावते.', 'chat.emptyHint': 'मराठी, हिंदी किंवा इंग्रजीत विचारा, किंवा खालील सूचनेवर टॅप करा.',
     'app.tagline': 'RTE २५% मदतनीस',
     'footer': 'हे फक्त मदतीसाठी आहे. अंतिम निर्णय अधिकृत RTE पोर्टल student.maharashtra.gov.in चा असतो.',
     'nav.talk': 'बोला', 'nav.eligibility': 'पात्रता', 'nav.documents': 'कागदपत्रे', 'nav.schools': 'शाळा', 'nav.summary': 'सारांश',
@@ -108,6 +110,7 @@ export const strings = {
     'summary.tips': 'अर्ज करण्याआधी', 'summary.print': 'प्रिंट करा', 'summary.restart': 'पुन्हा सुरू करा',
   },
   hi: {
+    'home.stat.applied': 'परिवारों ने आवेदन किया', 'home.stat.selected': 'बच्चों का चयन हुआ', 'home.stat.admitted': 'बच्चों को प्रवेश मिला', 'home.stat.source': 'महाराष्ट्र RTE २५%, २०२६-२७. स्रोत: आधिकारिक पोर्टल student.maharashtra.gov.in.', 'home.how': 'यह कैसे काम करता है', 'home.principleText': 'पात्रता और दूरी जाँचा हुआ कोड तय करता है. Gemini सिर्फ़ दस्तावेज़ पढ़ता है और आपकी भाषा में समझाता है.', 'chat.emptyHint': 'मराठी, हिंदी या अंग्रेज़ी में पूछें, या नीचे दिए सुझाव पर टैप करें.',
     'app.tagline': 'RTE २५% सहायक',
     'footer': 'यह सिर्फ़ मदद के लिए है. अंतिम फ़ैसला आधिकारिक RTE पोर्टल student.maharashtra.gov.in का होता है.',
     'nav.talk': 'बात करें', 'nav.eligibility': 'पात्रता', 'nav.documents': 'दस्तावेज़', 'nav.schools': 'स्कूल', 'nav.summary': 'सारांश',

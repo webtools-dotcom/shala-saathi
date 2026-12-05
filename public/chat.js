@@ -21,12 +21,23 @@ export function init(root) {
       .msg-ai { max-width:92%; } .msg-ai .txt { white-space:pre-wrap; }
       .msg-ai .who { font-size:12px; color:var(--text-muted); font-weight:500; margin-bottom:2px; }
       .msg-ai .chips { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
+      .msg-ai .chips .chip { background:var(--bg); border-color:var(--border-strong); color:var(--text); border-radius:6px; }
+      .msg-ai .chips .chip .fn { color:var(--info); }
+      .msg-ai .who { display:flex; align-items:center; gap:6px; }
+      .msg-ai .who::before { content:"S"; width:18px; height:18px; display:inline-grid; place-items:center; border-radius:5px; background:var(--accent); color:var(--accent-fg); font:600 10px "Geist Mono", monospace; }
+      .chat-log > :last-child { animation: enter .25s ease-out; }
+      .chat-empty { margin:auto 0 0; display:grid; gap:12px; padding:16px; border:1px dashed var(--border-strong); border-radius:10px; background:var(--bg-subtle); }
+      .chat-empty .sugs { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+      .chat-empty .sug { all:unset; cursor:pointer; padding:10px 12px; border:1px solid var(--border); border-radius:8px; background:var(--surface); font-size:14px; transition:border-color .15s ease-out; }
+      .chat-empty .sug:hover { border-color:var(--border-strong); }
+      .chat-empty .sug:focus-visible { outline:2px solid var(--focus); }
+      @media (max-width: 767px) { .chat-empty .sugs { grid-template-columns:1fr; } }
       .msg-ai pre { font: 12px/1.5 "Geist Mono", monospace; background:var(--bg-subtle); border:1px solid var(--border); border-radius:6px; padding:8px; overflow:auto; max-height:220px; white-space:pre-wrap; margin:6px 0 0; }
       .chat-bar { display:flex; gap:8px; border-top:1px solid var(--border); padding-top:12px; }
       .chat-bar .input { flex:1; }
       .chat-bar .icon-btn { width:40px; height:40px; }
       .quick { display:flex; gap:6px; overflow-x:auto; padding-top:8px; }
-      .quick .chip { font-family: inherit; white-space:nowrap; }
+      .quick .chip { font-family: inherit; white-space:nowrap; } .quick[hidden] { display:none; }
       .dots span { display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--text-faint); margin-right:4px; animation: blink 1s infinite; }
       .dots span:nth-child(2) { animation-delay:.2s } .dots span:nth-child(3) { animation-delay:.4s }
       @keyframes blink { 50% { opacity:.2 } }
@@ -62,13 +73,17 @@ export function init(root) {
     log.innerHTML = messages.map((m, i) => m.role === 'user'
       ? `<div class="msg-user">${esc(m.text)}</div>`
       : `<div class="msg-ai"><div class="who">${esc(App.t('chat.saathi'))}</div>
-          ${m.toolCalls?.length ? `<div class="chips">${m.toolCalls.map((c, j) => `<button class="chip" data-tc="${i}-${j}" aria-expanded="false">fn ${esc(c.name)} <span class="ok-text">✓</span></button>`).join('')}</div><div data-tc-box="${i}"></div>` : ''}
+          ${m.toolCalls?.length ? `<div class="chips">${m.toolCalls.map((c, j) => `<button class="chip" data-tc="${i}-${j}" aria-expanded="false"><span class="fn">fn</span> ${esc(c.name)} <span class="ok-text">✓</span></button>`).join('')}</div><div data-tc-box="${i}"></div>` : ''}
           <div class="txt">${esc(m.text)}</div></div>`).join('')
-      + (busy ? `<div class="msg-ai"><div class="who">${esc(App.t('chat.saathi'))}</div><div class="dots" aria-label="${esc(App.t('chat.thinking'))}"><span></span><span></span><span></span></div></div>` : '');
+      + (busy ? `<div class="msg-ai"><div class="who">${esc(App.t('chat.saathi'))}</div><div class="dots" aria-label="${esc(App.t('chat.thinking'))}"><span></span><span></span><span></span></div></div>` : '')
+      + (messages.length === 1 && !busy ? `<div class="chat-empty"><div class="small muted">${esc(App.t('chat.emptyHint'))}</div><div class="sugs">${QUICK.map(q => `<button type="button" class="sug" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div></div>` : '');
     log.scrollTop = log.scrollHeight;
+    root.querySelector("#chat-quick").hidden = messages.length === 1;
   }
 
   log.onclick = e => {
+    const sug = e.target.closest('[data-q]');
+    if (sug) return send(sug.dataset.q);
     const chip = e.target.closest('[data-tc]');
     if (!chip) return;
     const [i, j] = chip.dataset.tc.split('-').map(Number);
