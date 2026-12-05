@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="mr" data-theme>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+<title>Shala Saathi: RTE 25% helper</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0a'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-weight='700' font-size='14' fill='%23fff' text-anchor='middle'%3ESS%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/style.css">
+<script>
+  // Set theme before paint to avoid a flash.
+  document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  document.documentElement.lang = localStorage.getItem('lang') || 'mr';
+</script>
+</head>
+<body>
+<header class="header">
+  <div class="wrap">
+    <a class="brand" href="#home"><b>Shala Saathi</b><span data-t="app.tagline">RTE 25% helper</span></a>
+    <div class="row" style="flex-wrap:nowrap">
+      <div class="seg" role="group" aria-label="Language" id="lang-switch">
+        <button data-lang="mr" lang="mr">मराठी</button><button data-lang="hi" lang="hi">हिंदी</button><button data-lang="en" lang="en">EN</button>
+      </div>
+      <button class="icon-btn" id="theme-toggle" aria-label="Toggle theme"></button>
+    </div>
+  </div>
+</header>
+<div class="wrap"><ol class="stepper" id="stepper"></ol></div>
+<main class="wrap">
+  <section class="screen" id="screen-home"></section>
+  <section class="screen" id="screen-chat"></section>
+  <section class="screen" id="screen-eligibility"></section>
+  <section class="screen" id="screen-documents"></section>
+  <section class="screen" id="screen-map"></section>
+  <section class="screen" id="screen-summary"></section>
+</main>
+<footer class="footer"><div class="wrap" data-t="footer">This is a helper. The final authority is the official RTE portal student.maharashtra.gov.in.</div></footer>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

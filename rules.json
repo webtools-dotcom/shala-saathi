@@ -1,0 +1,171 @@
+{
+  "meta": {
+    "name": "Maharashtra RTE 25% admission rules",
+    "year": "2026-27",
+    "disclaimer": "Rules marked verified:true come from official PDFs on student.maharashtra.gov.in/adm_portal (REQUIRED_DOCUMENTS_2026.pdf and the official FAQ). verified:false = not confirmed officially. The app must show: 'Final authority is the official RTE portal.'",
+    "official_stats_2026_27": {
+      "applications": 289286,
+      "selections": 105811,
+      "source": "student.maharashtra.gov.in/adm_portal dashboard"
+    },
+    "sources": [
+      "https://student.maharashtra.gov.in/adm_portal/app/webroot/uploads/REQUIRED_DOCUMENTS_2026.pdf",
+      "https://student.maharashtra.gov.in/adm_portal/app/webroot/uploads/FAQ_2025.pdf",
+      "https://student.maharashtra.gov.in/adm_portal/",
+      "https://www.lokmattimes.com/education/maharashtra-rte-admission-2026-bombay-hc-stays-on-1-km-distance-restriction-rule-a517"
+    ]
+  },
+
+  "eligibility": {
+    "must_live_in": "Maharashtra",
+    "one_application_per_child_per_year": true,
+    "categories": {
+      "disadvantaged_group": {
+        "label": "Disadvantaged group (no income limit)",
+        "members": ["SC", "ST", "VJ-A", "NT-B", "NT-C", "NT-D", "OBC", "SBC", "Child with disability (40%+, any caste/religion)", "HIV-affected child", "Orphan", "COVID-affected child (parent died 1 Apr 2020 - 31 Mar 2022)"],
+        "verified": true
+      },
+      "weaker_section": {
+        "label": "Economically weaker section (any caste, incl. open category and minorities)",
+        "income_limit_inr": 100000,
+        "rule": "annual family income < 100000",
+        "verified": true
+      },
+      "single_parent": {
+        "label": "Divorced / divorce case in court / widow mother",
+        "note": "Child of such a mother can apply. Caste certificate can be child's or father's; income certificate is the mother's.",
+        "verified": true
+      }
+    }
+  },
+
+  "age": {
+    "cutoff_date": "2026-12-31",
+    "rule": "child's age on cutoff_date must be >= min_years and < max_years",
+    "entry_classes": [
+      { "class": "Nursery / Playgroup", "min_years": 3, "max_years": 4 },
+      { "class": "Class 1", "min_years": 6, "max_years": 7 }
+    ],
+    "verified": false,
+    "note": "Exact birth-date windows are in the age GR on the portal (link not fetchable). Upper limits are approximate."
+  },
+
+  "distance": {
+    "method": "aerial (straight-line, haversine) distance from home pin to school, as set on Google Maps in the portal",
+    "priority": "Applicants within 1 km get priority. If 1 km applicants don't fill the seats, 3 km and beyond become eligible. Beyond 3 km, the parent pays the child's transport.",
+    "primary_radius_km": 1,
+    "secondary_radius_km": 3,
+    "max_schools_selectable": 10,
+    "home_pin_max_tries": 5,
+    "home_pin_locked_after_confirm": true,
+    "warning": "Road distance can be very different from aerial distance. The portal uses aerial distance.",
+    "legal_status": "For 2026-27 the state made 1 km strict; Bombay HC (Nagpur bench) stayed that on 9 Mar 2026. Show both 1 km and 3 km circles.",
+    "verified": true
+  },
+
+  "documents": [
+    {
+      "id": "birth_proof",
+      "name": "Proof of date of birth",
+      "required_for": "all",
+      "accepted": ["Birth certificate from Gram Panchayat / Municipal Council / Municipal Corporation", "Hospital ANM register entry", "Anganwadi / Balwadi register entry", "Self-declaration affidavit by mother, father or guardian"],
+      "checks": ["date of birth must match the application exactly", "child's name must match other documents"],
+      "verified": true
+    },
+    {
+      "id": "aadhaar",
+      "name": "Aadhaar card (child and parent)",
+      "required_for": "all",
+      "note": "If not available, admission is provisional; Aadhaar must be given to the school within 90 days or the admission is cancelled.",
+      "checks": ["names must match other documents"],
+      "verified": true
+    },
+    {
+      "id": "residence_proof",
+      "name": "Residence / address proof (any ONE)",
+      "required_for": "all",
+      "accepted": ["Ration card", "Driving licence", "Electricity bill", "Telephone bill", "Water tax bill (panipatti)", "Property tax / house tax bill (gharpatti)", "Passbook of a NATIONALISED bank only", "Aadhaar card", "Voter ID", "Passport", "Registered rent agreement (see rent rule)"],
+      "not_accepted": ["Gas bill / gas connection book (not in the official list)", "Passbook of a private or co-operative bank", "Notarised (unregistered) rent agreement"],
+      "rent_rule": "For tenants: rent agreement registered at the Sub-Registrar (Dyyum Nibandhak) office, registered BEFORE the admission process starts, for 11 months or more.",
+      "checks": ["address in Maharashtra", "address written in the application must be exactly the address on this proof", "address should match the home pin on the map"],
+      "verified": true
+    },
+    {
+      "id": "income_certificate",
+      "name": "Income certificate",
+      "required_for": "weaker_section (and mother's, for single-parent cases in weaker_section)",
+      "accepted_issuers": ["Tehsildar"],
+      "also_accepted": ["Salary slip", "Certificate from company / employer"],
+      "not_accepted": ["Income certificate from another state", "Certificate from a corporator / gram sevak / self-declaration"],
+      "checks": ["annual income < 100000", "issued in Maharashtra, at the place where the family lives", "for one of the financial years named in that year's notice (2025-26 FAQ said FY 2022-23 or 2023-24)"],
+      "verified": true,
+      "note": "Not needed for orphans."
+    },
+    {
+      "id": "caste_certificate",
+      "name": "Caste certificate",
+      "required_for": "disadvantaged_group (caste-based)",
+      "accepted_issuers": ["Tehsildar", "Deputy Collector", "Sub-Divisional Officer (SDO)"],
+      "holder": "Child's OR father's caste certificate",
+      "not_accepted": ["Caste certificate issued by another state"],
+      "checks": ["issued in Maharashtra", "category must match the application"],
+      "verified": true
+    },
+    {
+      "id": "disability_certificate",
+      "name": "Disability certificate",
+      "required_for": "disadvantaged_group (disability)",
+      "accepted_issuers": ["District Civil Surgeon", "Medical Superintendent of a notified district government hospital"],
+      "checks": ["disability 40% or more"],
+      "verified": true
+    },
+    {
+      "id": "hiv_certificate",
+      "name": "HIV-affected certificate",
+      "required_for": "disadvantaged_group (HIV)",
+      "accepted_issuers": ["District Civil Surgeon", "Medical Superintendent of a notified district government hospital"],
+      "verified": true
+    },
+    {
+      "id": "orphan_proof",
+      "name": "Orphan proof",
+      "required_for": "disadvantaged_group (orphan)",
+      "accepted": ["Orphanage / children's home documents", "If not living in an orphanage: undertaking (hamipatra) from the guardian who cares for the child"],
+      "verified": true
+    },
+    {
+      "id": "covid_proof",
+      "name": "COVID-affected child proof",
+      "required_for": "disadvantaged_group (COVID)",
+      "accepted": ["Parent's death certificate from competent authority", "Medical Certificate of Cause of Death (Form 4) showing COVID-19, or hospital / ICMR-registered lab report"],
+      "checks": ["death between 1 Apr 2020 and 31 Mar 2022"],
+      "verified": true
+    },
+    {
+      "id": "divorce_proof",
+      "name": "Divorce / divorce-case proof",
+      "required_for": "single_parent",
+      "accepted": ["Court decree of divorce", "Proof that the divorce case is pending in court"],
+      "verified": true
+    },
+    {
+      "id": "widow_proof",
+      "name": "Widow proof",
+      "required_for": "single_parent",
+      "accepted": ["Husband's death certificate"],
+      "verified": true
+    }
+  ],
+
+  "application_tips": [
+    "Only ONE application per child per year. Duplicates are cancelled.",
+    "You can set the home pin (red balloon) on the map at most 5 times. After confirming the application, it cannot be changed.",
+    "Distance is aerial (straight line), not road distance. Check it before choosing schools.",
+    "Choose up to 10 schools.",
+    "Write the address exactly as it is on your residence proof.",
+    "All documents must be dated before the application's last date.",
+    "Keep the mobile number from the application active. Also check status on the portal ('Application wise details'), not only SMS.",
+    "If selected: print the allotment letter and the undertaking (hamipatra), and take original documents to the verification committee within the deadline, or the seat goes to the waiting list.",
+    "Once admitted under RTE, the school cannot be changed."
+  ]
+}
