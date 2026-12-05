@@ -18,7 +18,7 @@ git clone https://github.com/<you>/shala-sathi.git && cd shala-sathi
 gcloud config set project <PROJECT_ID>
 gcloud services enable run.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com
 gcloud run deploy shala-saathi --source . --region asia-south1 --allow-unauthenticated \
-  --set-env-vars GEMINI_API_KEY=<key>,GEMINI_MODEL=gemini-2.5-flash
+  --set-env-vars GEMINI_API_KEY=<key>,GEMINI_MODEL=gemini-3.5-flash
 ```
 
 After deploy:
