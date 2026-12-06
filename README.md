@@ -2,8 +2,9 @@
 
 **An AI helper that gets parents' RTE 25% school admission documents right before they apply.**
 
-🔗 **Live app:** https://shala-saathi-352297792137.asia-south1.run.app/
-🏆 Built for *Build with Gemini: Pune Metro Edition* (GDG Pune, Dec 2026) · Theme: Civic and Community Tools
+🔗 **Live app:** https://shala-saathi.vercel.app
+
+🏆 **Top 10 out of 180 teams** at *Build with Gemini: Pune Metro Edition* (GDG Pune, 5 Dec 2026), and the only first-year team among the finalists. Built in a day, partly on the Pune Metro. Theme: Civic and Community Tools.
 
 ---
 
@@ -55,13 +56,14 @@ Eligibility, distances and the hard rejection rules (gas bill, corporator certif
 
 ## Tech stack
 
-- **Gemini 3.5 Flash** on Vertex AI via `@google/genai` (function calling, vision, structured output)
+- **Gemini 3.5 Flash** via `@google/genai` (function calling, vision, structured output)
 - **Node.js 20 + Express**, vanilla HTML/CSS/JS (no build step)
 - **Leaflet** + OpenStreetMap
-- **Google Cloud Run** (asia-south1)
+- Hosted on **Vercel** (`api/index.js` wraps the Express app). It ran on **Google Cloud Run** during the hackathon.
 
 ```
 server.js            Express app, static files + API
+api/index.js         Vercel entry point (exports the Express app)
 routes/chat.js       Gemini agent with function calling
 routes/documents.js  document check + cross-check (Gemini vision, JSON schema)
 routes/eligibility.js, routes/schools.js
@@ -77,18 +79,23 @@ test.js              node assert tests (eligibility, distance, document rules)
 ## Run locally
 
 ```powershell
-copy .env.example .env   # set GEMINI_API_KEY; GOOGLE_GENAI_USE_VERTEXAI=true for a Vertex AI key
+copy .env.example .env   # set GEMINI_API_KEY (Google AI Studio key)
 npm install
 npm test
 npm start                # http://localhost:8080
 ```
 
-## Deploy to Cloud Run (from Google Cloud Shell)
+## Deploy
+
+**Vercel:** import the repo, add `GEMINI_API_KEY` (and optionally `GEMINI_MODEL`) as environment variables, deploy. `vercel.json` routes `/api/*` to the Express app.
+
+**Google Cloud Run** (from Cloud Shell):
 
 ```bash
 git clone https://github.com/webtools-dotcom/shala-saathi.git && cd shala-saathi
 gcloud run deploy shala-saathi --source . --region asia-south1 --allow-unauthenticated \
-  --set-env-vars GEMINI_API_KEY=<key>,GEMINI_MODEL=gemini-3.5-flash,GOOGLE_GENAI_USE_VERTEXAI=true
+  --set-env-vars GEMINI_API_KEY=<key>,GEMINI_MODEL=gemini-3.5-flash
+# add GOOGLE_GENAI_USE_VERTEXAI=true if the key is a Vertex AI express key
 ```
 
 ## Sources
@@ -98,6 +105,8 @@ gcloud run deploy shala-saathi --source . --region asia-south1 --allow-unauthent
 
 ## Team
 
-Nishant Borse · Gargi · Gunjan Kolhe · Tanvi · Kartik
+First-year students who built this in one day:
+
+Nishant Borse · Gargi · Gunjan Kolhe · Tanvi · Kartik Ingwale
 
 > This is a helper. The final authority is the official RTE portal, student.maharashtra.gov.in.
