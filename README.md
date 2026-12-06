@@ -107,6 +107,6 @@ gcloud run deploy shala-saathi --source . --region asia-south1 --allow-unauthent
 
 First-year students who built this in one day:
 
-Nishant Borse · Gargi · Gunjan Kolhe · Tanvi · Kartik Ingwale
+Nishant Borse · Gargi · Gunjan Kolhe · Tanvi · Kartik
 
 > This is a helper. The final authority is the official RTE portal, student.maharashtra.gov.in.
