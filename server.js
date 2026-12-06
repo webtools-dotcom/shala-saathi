@@ -27,4 +27,8 @@ app.use((err, req, res, next) => {
 });
 
 const port = process.env.PORT || 8080;
-app.listen(port, () => console.log(`Shala Saathi on http://localhost:${port}`));
+if (!process.env.VERCEL) {
+  app.listen(port, () => console.log(`Shala Saathi on http://localhost:${port}`));
+}
+
+export default app;
